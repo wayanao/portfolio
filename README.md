@@ -5,15 +5,15 @@ Portafolio profesional de desarrollador Full Stack. React + Vite + Tailwind CSS 
 ## Desarrollo
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Build de producción
 
 ```bash
-npm run build
-npm run preview   # sirve dist/ localmente para verificar el build
+pnpm build
+pnpm preview   # sirve dist/ localmente para verificar el build
 ```
 
 ## Despliegue en Vercel
@@ -23,7 +23,7 @@ El proyecto está listo para desplegarse tal cual (framework Vite auto-detectado
 (por ejemplo `/projects/auligo`) funcionen al recargar o entrar directo por URL.
 
 ```bash
-npm i -g vercel
+pnpm add -g vercel
 vercel
 ```
 
