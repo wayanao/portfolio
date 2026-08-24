@@ -1,4 +1,5 @@
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, Check, Mail, MapPin } from 'lucide-react'
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from '../components/icons/BrandIcons'
 import { Reveal } from '../components/ui/Reveal'
 import { Button } from '../components/ui/Button'
@@ -8,7 +9,7 @@ const CHANNELS = [
   {
     icon: Mail,
     label: profile.email,
-    href: `mailto:${profile.email}`,
+    copy: profile.email,
   },
   {
     icon: Linkedin,
@@ -23,6 +24,18 @@ const CHANNELS = [
 ]
 
 export function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // Clipboard API unavailable; silently ignore.
+    }
+  }
+
   return (
     <section id="contacto" className="relative py-28 sm:py-32" aria-label="Contacto">
       <div className="container-page">
@@ -62,18 +75,34 @@ export function Contact() {
 
             <Reveal delay={0.32}>
               <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                {CHANNELS.map((channel) => (
-                  <a
-                    key={channel.label}
-                    href={channel.href}
-                    target={channel.href.startsWith('http') ? '_blank' : undefined}
-                    rel={channel.href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:text-white"
-                  >
-                    <channel.icon className="h-4 w-4" aria-hidden="true" />
-                    {channel.label}
-                  </a>
-                ))}
+                {CHANNELS.map((channel) =>
+                  channel.copy ? (
+                    <button
+                      key={channel.label}
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:text-white"
+                    >
+                      {copied ? (
+                        <Check className="h-4 w-4 text-cyan-400" aria-hidden="true" />
+                      ) : (
+                        <channel.icon className="h-4 w-4" aria-hidden="true" />
+                      )}
+                      {copied ? 'Copiado' : channel.label}
+                    </button>
+                  ) : (
+                    <a
+                      key={channel.label}
+                      href={channel.href}
+                      target={channel.href.startsWith('http') ? '_blank' : undefined}
+                      rel={channel.href.startsWith('http') ? 'noreferrer' : undefined}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-slate-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:text-white"
+                    >
+                      <channel.icon className="h-4 w-4" aria-hidden="true" />
+                      {channel.label}
+                    </a>
+                  )
+                )}
               </div>
             </Reveal>
           </div>
